@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="style.css?v=3"/>
 <!-- Preload videos so browser fetches them immediately -->
 <link rel="preload" as="video" href="MobileVanVideo.mp4" media="(max-width:900px)"/>
 <link rel="preload" as="video" href="Servigooo-hero-video.mp4" media="(min-width:901px)"/>
@@ -15,6 +15,13 @@
 <link rel="preload" as="video" href="2nd%20videooo.mp4" media="(min-width:901px)"/>
 </head>
 <body>
+
+<!-- PAGE LOADER -->
+<div id="pageLoader">
+  <div class="pl-logo">Servi<span>Go</span></div>
+  <div class="pl-tagline">Mobile Mechanic · Montréal</div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -51,11 +58,8 @@
     <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
     <video id="heroVideo" muted playsinline preload="auto"
       style="position:absolute;visibility:hidden;pointer-events:none;width:1px;height:1px;"></video>
-    <div id="heroLoader">
-      <div class="loader-ring"></div>
-      <span class="loader-text" data-i18n="loading">Loading</span>
-    </div>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,33,0.2) 0%,rgba(11,17,33,0.05) 35%,rgba(11,17,33,0.05) 65%,rgba(11,17,33,0.75) 100%);z-index:1;pointer-events:none;"></div>
+    <video id="heroMobileBg" class="mobile-bg-video" autoplay muted loop playsinline></video>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,33,0.2) 0%,rgba(11,17,33,0.05) 35%,rgba(11,17,33,0.05) 65%,rgba(11,17,33,0.75) 100%);z-index:1;pointer-events:none;"></div>
     <div id="videoProgress" style="position:absolute;bottom:0;left:0;height:2px;background:var(--teal);width:0%;z-index:10;transition:width 0.08s linear;"></div>
 
     <!-- Phase 0: initial headline + buttons -->
@@ -104,6 +108,7 @@
     <canvas id="vid2Canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
     <video id="vid2Video" muted playsinline preload="auto"
       style="position:absolute;visibility:hidden;pointer-events:none;width:1px;height:1px;"></video>
+    <video id="vid2MobileBg" class="mobile-bg-video" autoplay muted loop playsinline></video>
     <div class="vid2-overlay"></div>
     <div class="vid2-content">
       <span class="eyebrow" data-i18n="vid2Eyebrow">Certified Mobile Service</span>
@@ -508,6 +513,6 @@
   </div>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
