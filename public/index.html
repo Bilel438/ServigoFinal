@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ServiGo — Mobile Mechanic Montreal</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+<!-- Preload videos so browser fetches them immediately -->
+<link rel="preload" as="video" href="MobileVanVideo.mp4" media="(max-width:900px)"/>
+<link rel="preload" as="video" href="Servigooo-hero-video.mp4" media="(min-width:901px)"/>
+<link rel="preload" as="video" href="mobile2ndVideo.mp4" media="(max-width:900px)"/>
+<link rel="preload" as="video" href="2nd%20videooo.mp4" media="(min-width:901px)"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">Servi<span>Go</span></div>
+  <ul class="nav-links">
+    <li><a href="#services" data-i18n="navServices">Services</a></li>
+    <li><a href="#how" data-i18n="navHow">How It Works</a></li>
+    <li><a href="#reviews" data-i18n="navReviews">Reviews</a></li>
+    <li><a href="#booking" data-i18n="navContact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">FR</button>
+    <a href="#booking" class="nav-cta" data-i18n="navBook">Book Now</a>
+    <button class="nav-burger" id="navBurger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#services" onclick="toggleMobileNav()" data-i18n="navServices">Services</a></li>
+    <li><a href="#how" onclick="toggleMobileNav()" data-i18n="navHow">How It Works</a></li>
+    <li><a href="#reviews" onclick="toggleMobileNav()" data-i18n="navReviews">Reviews</a></li>
+    <li><a href="#booking" onclick="toggleMobileNav()" data-i18n="navContact">Contact</a></li>
+    <li><a href="#booking" onclick="toggleMobileNav()" class="mobile-nav-cta" data-i18n="navBook">Book Now</a></li>
+  </ul>
+</div>
+
+<!-- HERO — Scroll-driven video -->
+<section id="home" style="position:relative;height:200vh;">
+  <div style="position:sticky;top:0;width:100%;height:100dvh;overflow:hidden;display:flex;align-items:center;">
+    <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+    <video id="heroVideo" muted playsinline preload="auto"
+      style="position:absolute;visibility:hidden;pointer-events:none;width:1px;height:1px;"></video>
+    <div id="heroLoader">
+      <div class="loader-ring"></div>
+      <span class="loader-text" data-i18n="loading">Loading</span>
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,33,0.2) 0%,rgba(11,17,33,0.05) 35%,rgba(11,17,33,0.05) 65%,rgba(11,17,33,0.75) 100%);z-index:1;pointer-events:none;"></div>
+    <div id="videoProgress" style="position:absolute;bottom:0;left:0;height:2px;background:var(--teal);width:0%;z-index:10;transition:width 0.08s linear;"></div>
+
+    <!-- Phase 0: initial headline + buttons -->
+    <div id="hp-0" style="position:absolute;inset:0;z-index:2;display:flex;align-items:flex-start;">
+      <div class="hero-inner" style="padding:0 60px;width:100%;max-width:1300px;margin:0 auto;">
+        <div class="hero-left">
+          <div class="hero-tag"><div class="tag-dot"></div><span data-i18n="heroTag">Montreal's #1 Mobile Mechanic</span></div>
+          <h1 data-i18n-html="heroH1">We Come<br><span class="outline">To <span class="accent">You</span></span></h1>
+          <p class="hero-sub" data-i18n="heroSub">Professional car repair at your doorstep — driveway, parking lot, or office. No towing. No waiting. Just certified service.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+              <span data-i18n="heroCta1">Book a Mechanic</span>
+            </a>
+            <button class="btn-secondary" onclick="toggleChat()"><span data-i18n="heroCta2">Ask AI Assistant</span></button>
+          </div>
+          <div style="margin-top:48px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);">
+            <div style="width:22px;height:34px;border:1px solid rgba(255,255,255,0.2);border-radius:11px;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;">
+              <div style="width:3px;height:7px;background:var(--teal);border-radius:2px;animation:scrollDotAnim 1.5s ease-in-out infinite;"></div>
+            </div>
+            <span data-i18n="heroScroll">Scroll to watch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 1: response time -->
+    <div class="hero-phrase" id="hp-1">
+      <span class="hp-eyebrow" data-i18n="hp1Eyebrow">Response Time</span>
+      <div class="hp-stat" data-i18n-html="hp1Stat">30<span>min</span></div>
+      <p class="hp-sub" data-i18n="hp1Sub">At your door, anywhere in Montreal</p>
+    </div>
+
+    <!-- Phase 2: satisfaction -->
+    <div class="hero-phrase" id="hp-2">
+      <span class="hp-eyebrow" data-i18n="hp2Eyebrow">Client Satisfaction</span>
+      <div class="hp-stat" data-i18n-html="hp2Stat">98<span>%</span></div>
+      <p class="hp-sub" data-i18n="hp2Sub">500+ happy clients · 90-day warranty on all work</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2ND VIDEO SECTION -->
+<div id="vid2Section" style="position:relative;height:200vh;">
+  <div class="vid2-sticky">
+    <canvas id="vid2Canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+    <video id="vid2Video" muted playsinline preload="auto"
+      style="position:absolute;visibility:hidden;pointer-events:none;width:1px;height:1px;"></video>
+    <div class="vid2-overlay"></div>
+    <div class="vid2-content">
+      <span class="eyebrow" data-i18n="vid2Eyebrow">Certified Mobile Service</span>
+      <h2 class="section-title" data-i18n-html="vid2Title">Your Location.<br><span class="dim">Our Workshop.</span></h2>
+      <p class="section-sub" style="max-width:560px;" data-i18n="vid2Sub">We bring the garage to you — fully equipped van, certified mechanics, and professional tools. No waiting rooms, no towing, no hassle.</p>
+      <a href="#booking" class="btn-primary" style="pointer-events:all;"><span data-i18n="heroCta1">Book a Mechanic</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ROAD / CAR -->
+<div class="road-section" id="roadSection">
+  <div class="road-sky"></div>
+  <div class="city-layer slow" id="cityFar"></div>
+  <div class="city-layer fast" id="cityNear"></div>
+  <div class="road-surface">
+    <div class="road-dashes"></div>
+  </div>
+  <div class="car" id="car">
+    <div class="car-beam"></div>
+    <div class="exhaust-puff">
+      <div class="puff"></div><div class="puff"></div><div class="puff"></div>
+    </div>
+    <svg width="220" height="72" viewBox="0 0 220 72" fill="none">
+      <rect x="8" y="32" width="204" height="30" rx="7" fill="#131C2E" stroke="#2DD4BF" stroke-width="1.2"/>
+      <path d="M52 32 C62 9 82 7 108 7 C136 7 158 9 166 32Z" fill="#0D1627" stroke="#2DD4BF" stroke-width="1.2"/>
+      <path d="M65 30 C70 14 86 12 106 12 L106 30Z" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.35)" stroke-width="0.8"/>
+      <path d="M110 12 C130 12 150 14 156 30 L110 30Z" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.35)" stroke-width="0.8"/>
+      <line x1="108" y1="12" x2="108" y2="30" stroke="rgba(45,212,191,0.4)" stroke-width="1.2"/>
+      <rect x="196" y="38" width="16" height="7" rx="2" fill="#B4F0E0" opacity="0.9"/>
+      <rect x="196" y="47" width="16" height="4" rx="1" fill="#2DD4BF" opacity="0.7"/>
+      <rect x="8" y="38" width="10" height="7" rx="2" fill="#14B8A6" opacity="0.7"/>
+      <g class="wheel">
+        <circle cx="52" cy="62" r="11" fill="#0B1121" stroke="#2DD4BF" stroke-width="1.8"/>
+        <circle cx="52" cy="62" r="4.5" fill="#2DD4BF" opacity="0.5"/>
+        <line x1="52" y1="51" x2="52" y2="57" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="52" y1="67" x2="52" y2="73" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="41" y1="62" x2="47" y2="62" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="57" y1="62" x2="63" y2="62" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+      </g>
+      <g class="wheel">
+        <circle cx="158" cy="62" r="11" fill="#0B1121" stroke="#2DD4BF" stroke-width="1.8"/>
+        <circle cx="158" cy="62" r="4.5" fill="#2DD4BF" opacity="0.5"/>
+        <line x1="158" y1="51" x2="158" y2="57" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="158" y1="67" x2="158" y2="73" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="147" y1="62" x2="153" y2="62" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+        <line x1="163" y1="62" x2="169" y2="62" stroke="#2DD4BF" stroke-width="1.2" opacity="0.5"/>
+      </g>
+      <line x1="108" y1="32" x2="108" y2="62" stroke="rgba(45,212,191,0.15)" stroke-width="1"/>
+      <rect x="86" y="46" width="14" height="2.5" rx="1.25" fill="rgba(45,212,191,0.35)"/>
+      <rect x="116" y="46" width="14" height="2.5" rx="1.25" fill="rgba(45,212,191,0.35)"/>
+      <text x="72" y="56" font-family="Outfit, sans-serif" font-size="10" font-weight="700" fill="rgba(45,212,191,0.6)" letter-spacing="2">SERVIГО</text>
+    </svg>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services">
+  <div class="section">
+    <div class="gsap-up">
+      <span class="eyebrow" data-i18n="servicesEyebrow">What We Fix</span>
+      <h2 class="section-title" data-i18n-html="servicesTitle">Complete <span class="dim">Auto Services</span></h2>
+      <p class="section-sub" data-i18n="servicesSub">Every service performed on-site with professional tools. No garage, no waiting room — just fast, quality work at your location.</p>
+    </div>
+    <div class="services-list">
+      <div class="svc-row">
+        <div class="svc-card gsap-left">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="svc-name" data-i18n="svcOil">Oil Change</div>
+          <div class="svc-desc" data-i18n="svcOilDesc">Full synthetic or conventional oil change with filter replacement. Done in under 30 minutes at your location.</div>
+          <div class="svc-price">$59+</div>
+        </div>
+        <div class="svc-card gsap-right">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+          <div class="svc-name" data-i18n="svcBattery">Battery Service</div>
+          <div class="svc-desc" data-i18n="svcBatteryDesc">Battery testing, jump starts, and full replacement. We carry all major battery brands on the van.</div>
+          <div class="svc-price">$89+</div>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-card gsap-left">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="svc-name" data-i18n="svcDiag">Diagnostics</div>
+          <div class="svc-desc" data-i18n="svcDiagDesc">Full OBD-II scan and diagnostic report. Know exactly what's wrong before you pay for anything.</div>
+          <div class="svc-price">$49+</div>
+        </div>
+        <div class="svc-card gsap-right">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="svc-name" data-i18n="svcElec">Electrical Repair</div>
+          <div class="svc-desc" data-i18n="svcElecDesc">Alternator, starter, fuses, lights, and more. We handle all electrical issues on-site.</div>
+          <div class="svc-price">$99+</div>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-card gsap-left">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v4l3 3"/></svg></div>
+          <div class="svc-name" data-i18n="svcFluids">Fluid Services</div>
+          <div class="svc-desc" data-i18n="svcFluidsDesc">Coolant flush, brake fluid, transmission fluid, power steering — all topped up or replaced.</div>
+          <div class="svc-price">$39+</div>
+        </div>
+        <div class="svc-card gsap-right">
+          <div class="svc-icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="svc-name" data-i18n="svcFilters">Filters &amp; Belts</div>
+          <div class="svc-desc" data-i18n="svcFiltersDesc">Air filter, cabin filter, serpentine belt, and timing belt replacements done on your schedule.</div>
+          <div class="svc-price">$29+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICE ESTIMATOR -->
+<div class="estimator-wrap">
+  <div class="estimator-inner">
+    <div class="gsap-up">
+      <span class="eyebrow" data-i18n="estimatorEyebrow">Instant Quote</span>
+      <h2 class="section-title" data-i18n-html="estimatorTitle">Price <span class="dim">Estimator</span></h2>
+    </div>
+    <div class="est-box gsap-up">
+      <select class="est-select" id="serviceSelect" onchange="updatePrice()">
+        <option value="" data-i18n="estimatorSelect">— Select a service —</option>
+        <option value="59-89" data-i18n="svcOil">Oil Change</option>
+        <option value="89-149" data-i18n="svcBattery">Battery Service</option>
+        <option value="49-99" data-i18n="svcDiag">Diagnostics</option>
+        <option value="99-249" data-i18n="svcElec">Electrical Repair</option>
+        <option value="39-79" data-i18n="svcFluids">Fluid Service</option>
+        <option value="29-99" data-i18n="svcFilters">Filters &amp; Belts</option>
+        <option value="149-399" data-i18n="svcBrakes">Brake Service</option>
+        <option value="79-199" data-i18n="svcAC">AC Service</option>
+      </select>
+      <div class="price-result" id="priceResult">
+        <div class="price-num" id="priceDisplay"></div>
+        <div class="price-note" data-i18n="priceNote">Estimated range · Final quote on-site · No hidden fees</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+  <div class="section">
+    <div class="gsap-up">
+      <span class="eyebrow" data-i18n="howEyebrow">Simple Process</span>
+      <h2 class="section-title" data-i18n-html="howTitle">How It <span class="dim">Works</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card gsap-up">
+        <div class="step-num">STEP 01</div>
+        <div class="step-title" data-i18n="step1Title">Book Online or Call</div>
+        <div class="step-desc" data-i18n="step1Desc">Fill out our quick form or chat with our AI. Tell us what's wrong and where you are.</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card gsap-up">
+        <div class="step-num">STEP 02</div>
+        <div class="step-title" data-i18n="step2Title">We Dispatch</div>
+        <div class="step-desc" data-i18n="step2Desc">A certified mechanic is dispatched to your location within 30 minutes.</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card gsap-up">
+        <div class="step-num">STEP 03</div>
+        <div class="step-title" data-i18n="step3Title">We Fix It</div>
+        <div class="step-desc" data-i18n="step3Desc">Professional repair done on-site. We carry all parts in our fully-stocked van.</div>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card gsap-up">
+        <div class="step-num">STEP 04</div>
+        <div class="step-title" data-i18n="step4Title">Drive Happy</div>
+        <div class="step-desc" data-i18n="step4Desc">Pay only when satisfied. All work is guaranteed with a 90-day warranty.</div>
+        <div class="step-connector"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="section-full" style="background:var(--bg2);border-top:1px solid var(--border2);">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="gsap-left">
+          <span class="eyebrow" data-i18n="whyEyebrow">Why ServiGo</span>
+          <h2 class="section-title" data-i18n-html="whyTitle">The <span class="dim">Difference</span></h2>
+        </div>
+        <div class="why-badges">
+          <div class="why-badge gsap-left">
+            <div class="badge-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <div class="badge-title" data-i18n="badge1Title">Certified Mechanics</div>
+              <div class="badge-desc" data-i18n="badge1Desc">All mechanics are certified with 5+ years of hands-on experience.</div>
+            </div>
+          </div>
+          <div class="why-badge gsap-left">
+            <div class="badge-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div>
+              <div class="badge-title" data-i18n="badge2Title">Transparent Pricing</div>
+              <div class="badge-desc" data-i18n="badge2Desc">No surprises. You get a full quote before any work begins.</div>
+            </div>
+          </div>
+          <div class="why-badge gsap-left">
+            <div class="badge-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="badge-title" data-i18n="badge3Title">90-Day Guarantee</div>
+              <div class="badge-desc" data-i18n="badge3Desc">All parts and labor guaranteed. If it breaks, we fix it free.</div>
+            </div>
+          </div>
+          <div class="why-badge gsap-left">
+            <div class="badge-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="badge-title" data-i18n="badge4Title">24/7 Emergency Service</div>
+              <div class="badge-desc" data-i18n="badge4Desc">Broke down at 2am? We're available. Day or night, rain or snow.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual gsap-right">
+        <div class="why-big-num" id="counterMain">0</div>
+        <div class="why-big-label" data-i18n="whyBigLabel">Cars Serviced in Montreal</div>
+        <div class="why-divider"></div>
+        <div class="why-rating">
+          <div class="why-stars">★★★★★</div>
+          <div class="why-rating-text" data-i18n="whyRatingText">4.9 average rating across 312 reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-bg" id="reviews">
+  <div class="section">
+    <div class="gsap-up">
+      <span class="eyebrow" data-i18n="reviewsEyebrow">Client Reviews</span>
+      <h2 class="section-title" data-i18n-html="reviewsTitle">What They <span class="dim">Say</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card gsap-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text" data-i18n="review1">My car broke down on the highway at midnight. ServiGo had a mechanic at my location in 23 minutes. Fixed the alternator on the spot. Absolutely incredible service.</div>
+        <div class="reviewer">
+          <div class="reviewer-av">ML</div>
+          <div>
+            <div class="reviewer-name">Marc-Luc Tremblay</div>
+            <div class="reviewer-loc">Plateau-Mont-Royal, Montréal</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card gsap-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text" data-i18n="review2">Saved me hundreds compared to the dealership. The mechanic explained everything clearly and didn't try to upsell me. Honest, fast, and professional.</div>
+        <div class="reviewer">
+          <div class="reviewer-av">SA</div>
+          <div>
+            <div class="reviewer-name">Sofia Andreou</div>
+            <div class="reviewer-loc">Verdun, Montréal</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card gsap-up">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text" data-i18n="review3">Used ServiGo twice for oil changes at my office parking. Super convenient, done while I work. This is how car service should be done.</div>
+        <div class="reviewer">
+          <div class="reviewer-av">JB</div>
+          <div>
+            <div class="reviewer-name">James Beaumont</div>
+            <div class="reviewer-loc">Downtown, Montréal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div id="booking">
+  <div class="section">
+    <div class="booking-grid">
+      <div class="booking-left gsap-left">
+        <span class="eyebrow" data-i18n="bookingEyebrow">Get In Touch</span>
+        <h2 class="section-title" data-i18n-html="bookingTitle">Book a <span class="dim">Mechanic</span></h2>
+        <p data-i18n="bookingDesc">Fill out the form and we'll dispatch a certified mechanic to your location within 30 minutes. Available 24/7 across Greater Montreal.</p>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="contact-label" data-i18n="contactPhoneLabel">Phone (24/7)</div><div class="contact-value">+1 (514) 249-8661</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-value">info@servigo.com</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-label" data-i18n="contactAreaLabel">Service Area</div><div class="contact-value" data-i18n="contactAreaVal">Greater Montreal, QC</div></div>
+        </div>
+      </div>
+      <div class="form-card gsap-right">
+        <div class="form-row">
+          <div class="fg"><label data-i18n="formFirstName">First Name</label><input type="text" data-i18n-placeholder="formFirstName" placeholder="Jean"/></div>
+          <div class="fg"><label data-i18n="formLastName">Last Name</label><input type="text" data-i18n-placeholder="formLastName" placeholder="Tremblay"/></div>
+        </div>
+        <div class="fg"><label data-i18n="formPhone">Phone Number</label><input type="tel" placeholder="+1 (514) 000-0000"/></div>
+        <div class="fg"><label data-i18n="formCar">Car Make &amp; Model</label><input type="text" placeholder="2019 Honda Civic"/></div>
+        <div class="fg"><label data-i18n="formService">Service Needed</label>
+          <select>
+            <option data-i18n="svcOil">Oil Change</option>
+            <option data-i18n="svcBattery">Battery Service</option>
+            <option data-i18n="svcDiag">Diagnostics</option>
+            <option data-i18n="svcElec">Electrical</option>
+            <option data-i18n="svcFluids">Fluid Service</option>
+            <option data-i18n="emergency">Emergency</option>
+            <option data-i18n="other">Other</option>
+          </select>
+        </div>
+        <div class="fg"><label data-i18n="formLocation">Your Location</label><input type="text" placeholder="123 Rue Sainte-Catherine, Montréal"/></div>
+        <button class="form-btn" id="formBtn" onclick="submitBooking()" data-i18n="formBtn">Dispatch a Mechanic →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Servi<span>Go</span></div>
+      <p class="footer-tagline" data-i18n="footerTagline">Montreal's mobile mechanic — at your door in 30 minutes.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/15142498661" target="_blank" class="footer-social-link" title="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        </a>
+        <a href="mailto:info@servigo.com" class="footer-social-link" title="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="tel:+15142498661" class="footer-social-link" title="Call">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title" data-i18n="footerColServices">Services</h4>
+      <ul>
+        <li><a href="#services" data-i18n="svcOil">Oil Change</a></li>
+        <li><a href="#services" data-i18n="svcBattery">Battery Service</a></li>
+        <li><a href="#services" data-i18n="svcDiag">Diagnostics</a></li>
+        <li><a href="#services" data-i18n="svcElec">Electrical Repair</a></li>
+        <li><a href="#services" data-i18n="svcFluids">Fluid Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title" data-i18n="footerColCompany">Company</h4>
+      <ul>
+        <li><a href="#how" data-i18n="navHow">How It Works</a></li>
+        <li><a href="#reviews" data-i18n="navReviews">Reviews</a></li>
+        <li><a href="#booking" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title" data-i18n="footerColContact">Contact</h4>
+      <p class="footer-contact-item">+1 (514) 249-8661</p>
+      <p class="footer-contact-item">info@servigo.com</p>
+      <p class="footer-contact-item" data-i18n="contactAreaVal">Greater Montreal, QC</p>
+      <p class="footer-contact-item" data-i18n="footerHours">Available 24/7</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 ServiGo · Montréal, QC</div>
+    <ul class="footer-links">
+      <li><a href="#services" data-i18n="navServices">Services</a></li>
+      <li><a href="#how" data-i18n="navHow">How It Works</a></li>
+      <li><a href="#reviews" data-i18n="navReviews">Reviews</a></li>
+      <li><a href="#booking" data-i18n="navBook">Book Now</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://wa.me/15142498661" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" stroke="white" stroke-width="0" fill="white"/></svg>
+</a>
+
+<!-- CHAT FAB -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-win" id="chatWin">
+  <div class="chat-head">
+    <div class="chat-av">
+      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    </div>
+    <div>
+      <div class="chat-head-name">ServiGo AI</div>
+      <div class="chat-head-status">● Online 24/7</div>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-qr" id="chatQR"></div>
+  <div class="chat-input-row">
+    <textarea class="cinput" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Ask about services or pricing…" rows="1"></textarea>
+    <button class="csend" onclick="sendChat()">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
