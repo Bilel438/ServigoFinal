@@ -19,7 +19,7 @@ window.addEventListener('scroll', () => {
 });
 
 // ─── SHARED HELPERS ───
-const EXTRACT_FPS = 4;
+const EXTRACT_FPS = 8;
 const vvh = () => window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
 async function extractFrames(videoEl, onProgress) {
@@ -52,6 +52,26 @@ async function extractFrames(videoEl, onProgress) {
     if (onProgress) onProgress(i, total, arr);
   }
   return arr;
+}
+
+// Non-linear: video slows during stat phases (0.27-0.52 = 30min, 0.63-0.88 = 98%)
+function remapVideoProgress(p) {
+  const segs = [
+    [0,    0   ],
+    [0.18, 0.18],
+    [0.27, 0.28],
+    [0.52, 0.38],  // slow: 0.25 scroll → 0.10 video
+    [0.63, 0.50],
+    [0.88, 0.65],  // slow: 0.25 scroll → 0.15 video
+    [1.00, 1.00],
+  ];
+  for (let i = 1; i < segs.length; i++) {
+    if (p <= segs[i][0]) {
+      const t = (p - segs[i-1][0]) / (segs[i][0] - segs[i-1][0]);
+      return segs[i-1][1] + t * (segs[i][1] - segs[i-1][1]);
+    }
+  }
+  return 1;
 }
 
 function coverDraw(ctx, bitmap, cw, ch) {
@@ -97,7 +117,8 @@ heroVideo.addEventListener('loadedmetadata', async () => {
       ScrollTrigger.create({
         trigger: '#home', start: 'top top', end: 'bottom bottom', scrub: true,
         onUpdate(self) {
-          const wanted = Math.round(self.progress * (heroTotalFrames - 1));
+          const videoP = remapVideoProgress(self.progress);
+          const wanted = Math.round(videoP * (heroTotalFrames - 1));
           heroIdx = Math.min(wanted, heroFrames.length - 1);
           coverDraw(heroCtx, heroFrames[heroIdx], heroCanvas.width, heroCanvas.height);
           videoProgress.style.width = (self.progress * 100) + '%';
