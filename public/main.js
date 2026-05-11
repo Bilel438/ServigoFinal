@@ -19,7 +19,7 @@ window.addEventListener('scroll', () => {
 });
 
 // ─── SHARED HELPERS ───
-const EXTRACT_FPS = 4;
+const EXTRACT_FPS = 24;
 const vvh = () => window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
 async function extractFrames(videoEl, onProgress) {
@@ -35,7 +35,7 @@ async function extractFrames(videoEl, onProgress) {
       videoEl.currentTime = (i / total) * duration;
       await Promise.race([
         new Promise(r => videoEl.addEventListener('seeked', r, { once: true })),
-        new Promise(r => setTimeout(r, 800))
+        new Promise(r => setTimeout(r, 300))
       ]);
     }
     let bmp;
